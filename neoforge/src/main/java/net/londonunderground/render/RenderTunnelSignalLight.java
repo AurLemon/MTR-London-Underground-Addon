@@ -13,6 +13,7 @@ import org.mtr.render.StoredMatrixTransformations;
 
 public class RenderTunnelSignalLight<T extends BlockSignalBase.BlockEntityBase> extends RenderSignalBase<T> {
 
+	private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath("mtr", "textures/block/white.png");
 	private final int proceedColor;
 	private final boolean redOnTop;
 
@@ -25,7 +26,7 @@ public class RenderTunnelSignalLight<T extends BlockSignalBase.BlockEntityBase> 
 	@Override
 	protected void render(StoredMatrixTransformations storedMatrixTransformations, T entity, ClientLevel level, float tickDelta, int occupiedAspect, int packedLight, boolean isBackSide) {
 		final float y = (occupiedAspect > 0) == redOnTop ? 0.25F : 0.4375F;
-		MainRenderer.scheduleRender(ResourceLocation.fromNamespaceAndPath("mtr", "textures/block/white.png"), false, QueuedRenderLayer.LIGHT, (poseStack, vertexConsumer, offset) -> {
+		MainRenderer.scheduleRender(WHITE, false, QueuedRenderLayer.LIGHT, (poseStack, vertexConsumer, offset) -> {
 			storedMatrixTransformations.transform(poseStack, offset);
 			IDrawing.drawTexture(poseStack, vertexConsumer, -0.25F, y, 0.3125F, -0.0625F, y + 0.1875F, 0.3125F, Direction.UP, occupiedAspect > 0 ? 0xFFFF0000 : proceedColor, LightTexture.FULL_BRIGHT);
 			poseStack.popPose();

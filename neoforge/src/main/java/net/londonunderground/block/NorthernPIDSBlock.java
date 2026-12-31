@@ -2,6 +2,9 @@ package net.londonunderground.block;
 
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -22,6 +25,19 @@ public class NorthernPIDSBlock extends BlockPIDSHorizontalBase {
 	public NorthernPIDSBlock(BlockBehaviour.Properties properties, Supplier<BlockEntityType<NorthernPIDSBlockEntity>> blockEntityType) {
 		super(properties, MAX_ARRIVALS);
 		this.blockEntityType = blockEntityType;
+	}
+
+	@Override
+	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+		if (player.isCreative() && !level.isClientSide()) {
+			Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+			BlockState other = level.getBlockState(pos.relative(facing));
+			// MTR clears the expected partner position unconditionally, even for an orphaned half.
+			if (!other.is(this) || other.getValue(BlockStateProperties.HORIZONTAL_FACING) != facing.getOpposite()) {
+				return state;
+			}
+		}
+		return super.playerWillDestroy(level, pos, state, player);
 	}
 
 	@Override

@@ -32,7 +32,7 @@ public class RenderRoundel<T extends BlockEntity> extends BlockEntityRendererExt
 	private final float xTilt;
 	private final int textColor;
 	private final boolean doubleSided;
-	private final String fontName;
+	private final ResourceLocation fontId;
 
 	public RenderRoundel(float maxWidth, float maxScale, float xOffset, float yOffset, float zOffset, float xTilt, int textColor, boolean doubleSided, String fontName) {
 		this.maxWidth = maxWidth;
@@ -43,7 +43,7 @@ public class RenderRoundel<T extends BlockEntity> extends BlockEntityRendererExt
 		this.xTilt = xTilt;
 		this.textColor = textColor;
 		this.doubleSided = doubleSided;
-		this.fontName = fontName;
+		this.fontId = ResourceLocation.fromNamespaceAndPath(MainNeoForge.MOD_ID, fontName);
 	}
 
 	@Override
@@ -83,6 +83,6 @@ public class RenderRoundel<T extends BlockEntity> extends BlockEntityRendererExt
 		if (!org.mtr.config.Config.getClient().getUseMTRFont()) {
 			return text;
 		}
-		return text.withStyle(style -> style.withFont(ResourceLocation.fromNamespaceAndPath(MainNeoForge.MOD_ID, fontName)));
+		return text.withStyle(style -> style.withFont(fontId));
 	}
 }

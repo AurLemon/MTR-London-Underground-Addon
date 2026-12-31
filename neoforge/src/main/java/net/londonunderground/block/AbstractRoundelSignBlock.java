@@ -60,6 +60,7 @@ public abstract class AbstractRoundelSignBlock extends RoundelBaseBlock {
 
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+		if (!player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.FAIL;
 		return IBlock.checkHoldingBrush(level, player, () -> level.setBlock(pos, state.cycle(COLOR), Block.UPDATE_ALL));
 	}
 

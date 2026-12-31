@@ -3,6 +3,7 @@ package net.londonunderground.init;
 import net.londonunderground.render.RenderNorthernLinePIDS;
 import net.londonunderground.render.RenderNameProjector;
 import net.londonunderground.render.RenderRoundel;
+import net.londonunderground.render.RenderTunnelDarkness;
 import net.londonunderground.render.RenderTunnelSignalLight;
 import net.londonunderground.registry.LUBlockEntities;
 import net.londonunderground.registry.LUBlocks;
@@ -12,7 +13,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import org.mtr.neoforge.ModEventBusClient;
-import org.mtr.render.RenderPIDS;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,6 +23,11 @@ public class MainNeoForgeClient {
 
 	public MainNeoForgeClient(IEventBus modEventBus) {
 		modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> {
+			ItemBlockRenderTypes.setRenderLayer(LUBlocks.ROUNDEL_POLE.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(LUBlocks.ROUNDEL_POLE_DLR.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(LUBlocks.ROUNDEL_POLE_LIZ.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(LUBlocks.ROUNDEL_POLE_OVERGROUND.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(LUBlocks.TUNNEL_BLOCK_2_DUEL.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.TUNNEL_BLOCK_2_SIGNAL.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.TUNNEL_A2_SIGNAL.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.BRITISH_RAIL_UNDERGROUND.get(), RenderType.cutout());
@@ -66,6 +71,7 @@ public class MainNeoForgeClient {
 		}));
 
 		ModEventBusClient.BLOCK_ENTITY_RENDERERS.add(event -> {
+			event.registerBlockEntityRenderer(LUBlockEntities.TUNNEL_DARKNESS.get(), context -> new RenderTunnelDarkness());
 			event.registerBlockEntityRenderer(LUBlockEntities.PIDS_NORTHERN.get(), context -> new RenderNorthernLinePIDS());
 			event.registerBlockEntityRenderer(LUBlockEntities.TUNNEL_BLOCK_2_SIGNAL.get(), context -> new RenderTunnelSignalLight<>(false, 0xFF00FF00));
 			event.registerBlockEntityRenderer(LUBlockEntities.TUNNEL_A2_SIGNAL.get(), context -> new RenderTunnelSignalLight<>(false, 0xFF00FF00));

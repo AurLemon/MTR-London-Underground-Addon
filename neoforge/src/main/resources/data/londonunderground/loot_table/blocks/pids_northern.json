@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "londonunderground:pids_northern",
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "londonunderground:pids_northern",
+                  "properties": {
+                    "facing": "north"
+                  }
+                },
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "londonunderground:pids_northern",
+                  "properties": {
+                    "facing": "east"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

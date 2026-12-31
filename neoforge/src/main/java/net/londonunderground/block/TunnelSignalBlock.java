@@ -21,16 +21,19 @@ import java.util.List;
 public class TunnelSignalBlock extends BlockSignalLightBase {
 
 	private final Supplier<BlockEntityType<TunnelSignalBlockEntity>> blockEntityType;
+	private final boolean rotateOnPlacement;
 
-	public TunnelSignalBlock(BlockBehaviour.Properties properties, Supplier<BlockEntityType<TunnelSignalBlockEntity>> blockEntityType) {
+	public TunnelSignalBlock(BlockBehaviour.Properties properties, Supplier<BlockEntityType<TunnelSignalBlockEntity>> blockEntityType, boolean rotateOnPlacement) {
 		super(properties, 2, 14);
 		this.blockEntityType = blockEntityType;
+		this.rotateOnPlacement = rotateOnPlacement;
 	}
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		final var facing = context.getHorizontalDirection();
 		return defaultBlockState()
-				.setValue(WallRoundelBlock.FACING, context.getHorizontalDirection().getClockWise())
+				.setValue(WallRoundelBlock.FACING, rotateOnPlacement ? facing.getClockWise() : facing)
 				.setValue(BlockSignalBase.IS_45, BlockSignalBase.EnumBooleanInverted.FALSE)
 				.setValue(BlockSignalBase.IS_22_5, BlockSignalBase.EnumBooleanInverted.FALSE);
 	}

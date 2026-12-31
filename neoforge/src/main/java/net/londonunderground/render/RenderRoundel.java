@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -75,14 +74,14 @@ public class RenderRoundel<T extends BlockEntity> extends BlockEntityRendererExt
 			poseStack.mulPose(Axis.XP.rotationDegrees(xTilt));
 			poseStack.translate(-xOffset, -yOffset, -zOffset - SMALL_OFFSET * 2);
 			poseStack.scale(scale, scale, scale);
-			font.drawInBatch(text, -textWidth / 2F, -3.5F, textColor, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.SEE_THROUGH, 0, LightTexture.FULL_BRIGHT);
+			font.drawInBatch(text, -textWidth / 2F, -3.5F, textColor, false, poseStack.last().pose(), bufferSource, Font.DisplayMode.NORMAL, 0, packedLight);
 			poseStack.popPose();
 		}
 	}
 
 	private MutableComponent withConfiguredFont(MutableComponent text) {
-		if ("johnston".equals(fontName)) {
-			return org.mtr.client.IDrawing.withMTRFont(text);
+		if (!org.mtr.config.Config.getClient().getUseMTRFont()) {
+			return text;
 		}
 		return text.withStyle(style -> style.withFont(ResourceLocation.fromNamespaceAndPath(MainNeoForge.MOD_ID, fontName)));
 	}

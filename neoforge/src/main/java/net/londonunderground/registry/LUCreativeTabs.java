@@ -17,13 +17,13 @@ public final class LUCreativeTabs {
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TFL_BLOCKS =
 			CREATIVE_MODE_TABS.register("tfl_blocks", () -> CreativeModeTab.builder()
 					.title(Component.translatable("itemGroup.londonunderground.tfl_blocks"))
-					.icon(() -> new ItemStack(LUBlocks.PIDS_NORTHERN.asItem()))
+					.icon(() -> new ItemStack(LUBlocks.ROUNDEL_POLE.asItem()))
 					.displayItems((parameters, output) -> LUBlocks.addBlocksTabItems(output::accept))
 					.build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TFL_STATION =
 			CREATIVE_MODE_TABS.register("tfl_station", () -> CreativeModeTab.builder()
 					.title(Component.translatable("itemGroup.londonunderground.tfl_station"))
-					.icon(() -> new ItemStack(LUBlocks.TUNNEL_A2_SIGNAL.asItem()))
+					.icon(() -> new ItemStack(LUBlocks.STATION_A1.asItem()))
 					.displayItems((parameters, output) -> LUBlocks.addStationTabItems(output::accept))
 					.build());
 	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TFL_SIGNS =

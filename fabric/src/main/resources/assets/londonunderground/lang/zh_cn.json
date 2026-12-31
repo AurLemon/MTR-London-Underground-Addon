@@ -36,6 +36,8 @@
   "block.londonunderground.tunnel_a2": "隧道方块 #2",
   "block.londonunderground.tunnel_a2_duel": "隧道方块 #2 (双隧道)",
   "block.londonunderground.tunnel_a2_nowires": "隧道方块 #2 (无管线)",
+  "block.londonunderground.tunnel_a2_light_white": "隧道方块 #2 (白灯)",
+  "block.londonunderground.name_projector": "动态站名投影仪",
   "block.londonunderground.tunnel_a2_light": "隧道方块 #2 (有灯)",
   "block.londonunderground.tunnel_a2_signal": "隧道方块 #2 (信号灯)",
   "block.londonunderground.tunnel_a3": "隧道方块 #3",

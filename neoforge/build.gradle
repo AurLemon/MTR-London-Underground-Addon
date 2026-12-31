@@ -3,6 +3,7 @@ plugins {
 }
 
 import org.gradle.api.file.DuplicatesStrategy
+import org.apache.tools.ant.filters.ReplaceTokens
 
 def supportedMinecraftVersion = "1.21.1"
 def selectedMinecraftVersion = (rootProject.findProperty("minecraft_version") ?: rootProject.findProperty("minecraftVersion") ?: rootProject.properties.minecraftVersion).toString()
@@ -50,6 +51,19 @@ dependencies {
 
 processResources {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+	// Keep the shared font definitions available without running Fabric setupFiles.
+	["beeching", "johnston", "london-underground-regular"].each { fontName ->
+		from("../fabric/src/main/font_template.json") {
+			into "assets/londonunderground/font"
+			rename { "${fontName}.json" }
+			filter(ReplaceTokens, tokens: [
+				font: fontName,
+				type: 'reference","id":"minecraft:include/space"},{"type":"reference","id":"minecraft:include/default"},{"type":"reference","id":"minecraft:include/unifont'
+			])
+		}
+	}
+
 	inputs.property "minecraft_version", supportedMinecraftVersion
 	inputs.property "mod_version", project.version
 	inputs.property "neoforge_version", rootProject.properties["neoforgeVersion_${supportedMinecraftVersion}"]
@@ -83,7 +97,7 @@ java {
 tasks.register("moveBuild") {
 	doLast {
 		delete fileTree("../build").matching {
-			include "**/*neoforge*"
+			include "${rootProject.name}-neoforge-*.jar"
 		}
 		copy {
 			from "build/libs/${rootProject.name}-neoforge-${project.version}.jar"

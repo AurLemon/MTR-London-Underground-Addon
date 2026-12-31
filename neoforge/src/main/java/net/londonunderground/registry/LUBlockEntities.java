@@ -5,6 +5,7 @@ import net.londonunderground.block.AbstractRoundelSignBlock;
 import net.londonunderground.block.AbstractMordenSignBlock;
 import net.londonunderground.block.TunnelA2SignalBlock;
 import net.londonunderground.block.TunnelSignalBlock;
+import net.londonunderground.block.TunnelDarknessBlock.DarknessEntity;
 import net.londonunderground.block.NameProjectorBlock;
 import net.londonunderground.block.NorthernPIDSBlock;
 import net.londonunderground.block.StationRoundelBlock;
@@ -21,6 +22,8 @@ public final class LUBlockEntities {
 	private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
 			DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MainNeoForge.MOD_ID);
 
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DarknessEntity>> TUNNEL_DARKNESS =
+			register("tunnel_darkness", () -> BlockEntityType.Builder.of(DarknessEntity::new, LUBlocks.TUNNEL_DARKNESS.get()).build(null));
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NorthernPIDSBlock.NorthernPIDSBlockEntity>> PIDS_NORTHERN =
 			register("pids_northern", () -> BlockEntityType.Builder.of(
 					(pos, state) -> new NorthernPIDSBlock.NorthernPIDSBlockEntity(getPidsNorthernType(), pos, state),
@@ -28,7 +31,7 @@ public final class LUBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TunnelSignalBlock.TunnelSignalBlockEntity>> TUNNEL_BLOCK_2_SIGNAL =
 			register("tunnel_block_2_signal", () -> BlockEntityType.Builder.of(
 					(pos, state) -> new TunnelSignalBlock.TunnelSignalBlockEntity(getTunnelBlock2SignalType(), pos, state),
-					LUBlocks.TUNNEL_BLOCK_2_SIGNAL.get()).build(null));
+					LUBlocks.TUNNEL_BLOCK_2_SIGNAL.get(), LUBlocks.TUNNEL_BLOCK_2_DUEL.get()).build(null));
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TunnelA2SignalBlock.TunnelA2SignalBlockEntity>> TUNNEL_A2_SIGNAL =
 			register("tunnel_a2_signal", () -> BlockEntityType.Builder.of(
 					(pos, state) -> new TunnelA2SignalBlock.TunnelA2SignalBlockEntity(getTunnelA2SignalType(), pos, state),

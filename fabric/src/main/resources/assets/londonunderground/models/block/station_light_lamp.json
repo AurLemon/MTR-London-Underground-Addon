@@ -2,6 +2,7 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
+		"particle": "#light",
 		"light": "londonunderground:block/white"
 	},
 	"elements": [

@@ -22,7 +22,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.network.chat.Component;
 import org.mtr.block.BlockSignalBase;
 import org.mtr.block.BlockSignalLightBase;
-import org.mtr.block.IBlock;
 import org.mtr.libraries.it.unimi.dsi.fastutil.ints.IntAVLTreeSet;
 
 public class TunnelSignalBlock extends BlockSignalLightBase {
@@ -80,7 +79,7 @@ public class TunnelSignalBlock extends BlockSignalLightBase {
 
 	@Override
 	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return IBlock.getVoxelShapeByDirection(0, 0, 0, 16, 16, 16, state.getValue(WallRoundelBlock.FACING));
+		return (upstreamSignal ? LUShape.TUNNEL_A2_DUEL : LUShape.TUNNEL_A2_SIGNAL).facing(state.getValue(WallRoundelBlock.FACING));
 	}
 
 	@Override

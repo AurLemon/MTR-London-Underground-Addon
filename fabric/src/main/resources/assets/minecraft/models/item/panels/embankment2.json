@@ -1,6 +1,7 @@
 {
   "credit": "Made with Blockbench",
   "textures": {
+    "particle": "#4",
     "4": "block/sign/embankment2"
   },
   "elements": [

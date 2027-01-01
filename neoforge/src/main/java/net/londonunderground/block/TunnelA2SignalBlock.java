@@ -12,7 +12,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.mtr.block.BlockSignalBase;
 import org.mtr.block.BlockSignalLightBase;
-import org.mtr.block.IBlock;
 
 public class TunnelA2SignalBlock extends BlockSignalLightBase {
 
@@ -33,7 +32,7 @@ public class TunnelA2SignalBlock extends BlockSignalLightBase {
 
 	@Override
 	public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return IBlock.getVoxelShapeByDirection(0, 0, 0, 12, 16, 16, state.getValue(WallRoundelBlock.FACING));
+		return LUShape.TUNNEL_A2_SIGNAL.facing(state.getValue(WallRoundelBlock.FACING));
 	}
 
 	@Override

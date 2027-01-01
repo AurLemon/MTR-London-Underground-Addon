@@ -1,6 +1,7 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
+		"particle": "#1",
 		"1": "block/black_concrete",
 		"3": "block/sign/wall"
 	},

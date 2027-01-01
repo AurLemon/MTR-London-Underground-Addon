@@ -13,7 +13,7 @@
 				"east": {"uv": [0, 12, 9, 16], "texture": "#0"},
 				"south": {"uv": [0, 12, 16, 16], "texture": "#0"},
 				"west": {"uv": [0, 12, 9, 16], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 9], "texture": "#missing"},
+				"up": {"uv": [0, 0, 16, 9], "texture": "#0"},
 				"down": {"uv": [0, 7, 16, 16], "texture": "#0"}
 			}
 		},
@@ -25,7 +25,7 @@
 				"east": {"uv": [0, 9, 10, 12], "texture": "#0"},
 				"south": {"uv": [0, 9, 16, 12], "texture": "#0"},
 				"west": {"uv": [0, 9, 10, 12], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 10], "texture": "#missing"},
+				"up": {"uv": [0, 0, 16, 10], "texture": "#0"},
 				"down": {"uv": [0, 6, 16, 7], "texture": "#0"}
 			}
 		},
@@ -37,7 +37,7 @@
 				"east": {"uv": [0, 7, 11, 9], "texture": "#0"},
 				"south": {"uv": [0, 7, 16, 9], "texture": "#0"},
 				"west": {"uv": [0, 7, 11, 9], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 11], "texture": "#missing"},
+				"up": {"uv": [0, 0, 16, 11], "texture": "#0"},
 				"down": {"uv": [0, 5, 16, 6], "texture": "#0"}
 			}
 		},
@@ -49,7 +49,7 @@
 				"east": {"uv": [0, 5, 12, 7], "texture": "#0"},
 				"south": {"uv": [0, 5, 16, 7], "texture": "#0"},
 				"west": {"uv": [0, 5, 12, 7], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 12], "texture": "#missing"},
+				"up": {"uv": [0, 0, 16, 12], "texture": "#0"},
 				"down": {"uv": [0, 4, 16, 5], "texture": "#0"}
 			}
 		},
@@ -61,7 +61,7 @@
 				"east": {"uv": [0, 3, 13, 5], "texture": "#0"},
 				"south": {"uv": [0, 3, 16, 5], "texture": "#0"},
 				"west": {"uv": [0, 3, 13, 5], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 13], "texture": "#missing"},
+				"up": {"uv": [0, 0, 16, 13], "texture": "#0"},
 				"down": {"uv": [0, 3, 16, 4], "texture": "#0"}
 			}
 		},
@@ -73,7 +73,7 @@
 				"east": {"uv": [0, 1, 14, 3], "texture": "#0"},
 				"south": {"uv": [0, 1, 16, 3], "texture": "#0"},
 				"west": {"uv": [0, 1, 14, 3], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 14], "texture": "#missing"},
+				"up": {"uv": [0, 0, 16, 14], "texture": "#0"},
 				"down": {"uv": [0, 2, 16, 3], "texture": "#0"}
 			}
 		},

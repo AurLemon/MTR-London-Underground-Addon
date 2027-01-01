@@ -2,6 +2,7 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
+		"particle": "#1",
 		"1": "londonunderground:block/sounds/tube_station_ambience1"
 	},
 	"elements": [

@@ -2,6 +2,7 @@
 	"credit": "Made with Blockbench",
 	"parent": "londonunderground:block/block_roundel_base",
 	"textures": {
+		"particle": "#1",
 		"1": "londonunderground:block/roundel_nle"
 	},
 	"elements": [

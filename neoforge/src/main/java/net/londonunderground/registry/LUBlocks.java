@@ -91,39 +91,39 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> ELIZABETH_SIGN =
 			register("elizabeth_sign", () -> new ElizabethSignBlock(baseProperties(), () -> LUBlockEntities.ELIZABETH_SIGN.get()));
 	public static final DeferredBlock<Block> BRITISH_RAIL_UNDERGROUND =
-			register("british_rail_underground", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BRITISH_RAIL_UNDERGROUND.get()));
+			register("british_rail_underground", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BRITISH_RAIL_UNDERGROUND.get(), LUShape.BRITISH_RAIL_UNDERGROUND));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_1 =
 			register("block_roundel_1", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_1.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_NLE =
 			register("block_roundel_nle", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_NLE.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_1_BIG =
-			register("block_roundel_1_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_1_BIG.get()));
+			register("block_roundel_1_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_1_BIG.get(), LUShape.WALL_ROUNDEL_BIG));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_1_BIG_EVEN =
-			register("block_roundel_1_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_1_BIG_EVEN.get()));
+			register("block_roundel_1_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_1_BIG_EVEN.get(), LUShape.WALL_ROUNDEL_BIG_EVEN));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_2 =
 			register("block_roundel_2", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_2.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_2_BIG =
-			register("block_roundel_2_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_2_BIG.get()));
+			register("block_roundel_2_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_2_BIG.get(), LUShape.WALL_ROUNDEL_BIG));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_2_BIG_EVEN =
-			register("block_roundel_2_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_2_BIG_EVEN.get()));
+			register("block_roundel_2_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_2_BIG_EVEN.get(), LUShape.WALL_ROUNDEL_BIG_EVEN));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_3 =
 			register("block_roundel_3", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_3.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_3_BIG =
-			register("block_roundel_3_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_3_BIG.get()));
+			register("block_roundel_3_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_3_BIG.get(), LUShape.WALL_ROUNDEL_BIG));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_3_BIG_EVEN =
-			register("block_roundel_3_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_3_BIG_EVEN.get()));
+			register("block_roundel_3_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_3_BIG_EVEN.get(), LUShape.WALL_ROUNDEL_BIG_EVEN));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_4 =
 			register("block_roundel_4", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_4.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_4_BIG =
-			register("block_roundel_4_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_4_BIG.get()));
+			register("block_roundel_4_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_4_BIG.get(), LUShape.WALL_ROUNDEL_BIG));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_4_BIG_EVEN =
-			register("block_roundel_4_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_4_BIG_EVEN.get()));
+			register("block_roundel_4_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_4_BIG_EVEN.get(), LUShape.WALL_ROUNDEL_BIG_EVEN));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_5 =
 			register("block_roundel_5", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_5.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_5_BIG =
-			register("block_roundel_5_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_5_BIG.get()));
+			register("block_roundel_5_big", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_5_BIG.get(), LUShape.WALL_ROUNDEL_BIG));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_5_BIG_EVEN =
-			register("block_roundel_5_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_5_BIG_EVEN.get()));
+			register("block_roundel_5_big_even", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_5_BIG_EVEN.get(), LUShape.WALL_ROUNDEL_BIG_EVEN));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_STATION =
 			register("block_roundel_station", () -> new StationRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_STATION.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_STATION_TYPE_B =
@@ -248,13 +248,13 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> TUBE_0B_SLAB =
 			register("tube_0b_slab", () -> new SlabBlock(baseProperties().noOcclusion()));
 	public static final DeferredBlock<Block> ROUNDEL_POLE =
-			register("roundel_pole", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.FULL, false));
+			register("roundel_pole", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.ROUNDEL_POLE, false));
 	public static final DeferredBlock<Block> ROUNDEL_POLE_DLR =
-			register("roundel_pole_dlr", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.FULL, false));
+			register("roundel_pole_dlr", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.ROUNDEL_POLE_SHORT, false));
 	public static final DeferredBlock<Block> ROUNDEL_POLE_LIZ =
-			register("roundel_pole_liz", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.FULL, false));
+			register("roundel_pole_liz", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.ROUNDEL_POLE_SHORT, false));
 	public static final DeferredBlock<Block> ROUNDEL_POLE_OVERGROUND =
-			register("roundel_pole_overground", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.FULL, false));
+			register("roundel_pole_overground", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.ROUNDEL_POLE_SHORT, false));
 	public static final DeferredBlock<Block> MORDEN_STAIRS =
 			register("morden_stairs", () -> new MordenStairBlock(baseProperties(), false));
 	public static final DeferredBlock<Block> MORDEN_STONE =
@@ -312,24 +312,24 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> MORDEN_STEPS =
 			register("morden_steps", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_0 =
-			register("tunnel_block_0", () -> new LUFacingBlock(baseProperties().noCollission().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_0", () -> new LUFacingBlock(baseProperties().noCollission().noOcclusion(), LUShape.TUNNEL_BLOCK_0, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_1 =
-			register("tunnel_block_1", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_1", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_BLOCK_1, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_1_DUEL =
-			register("tunnel_block_1_duel", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_1_duel", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A1_DUEL, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_2 =
-			register("tunnel_block_2", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_2", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A2, false));
 	// The duel ID is the original functioning signal, rotated clockwise on placement.
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_2_DUEL =
 			register("tunnel_block_2_duel", () -> new TunnelSignalBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.TUNNEL_BLOCK_2_SIGNAL.get(), true));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_3 =
-			register("tunnel_block_3", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_3", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_BLOCK_3, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_3_DUEL =
-			register("tunnel_block_3_duel", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_3_duel", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_BLOCK_3_DUEL, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_4 =
-			register("tunnel_block_4", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_4", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_BLOCK_4, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_5 =
-			register("tunnel_block_5", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
+			register("tunnel_block_5", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A5, false));
 
 	private LUBlocks() {
 	}

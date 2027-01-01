@@ -9,7 +9,9 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.mtr.block.BlockWaterloggable;
 
@@ -84,6 +86,15 @@ public class LUFacingBlock extends Block {
 		@Override
 		protected BlockState mirror(BlockState state, Mirror mirror) {
 			return state.rotate(mirror.getRotation(state.getValue(HORIZONTAL_FACING)));
+		}
+
+		@Override
+		public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+			if (shape == LUShape.ROUNDEL_POLE || shape == LUShape.ROUNDEL_POLE_SHORT) {
+				// Keep the visible outline but don't extend the old full-block collision into adjacent spaces.
+				return Shapes.join(getShape(state, level, pos, context), Shapes.block(), BooleanOp.AND);
+			}
+			return super.getCollisionShape(state, level, pos, context);
 		}
 
 		@Override

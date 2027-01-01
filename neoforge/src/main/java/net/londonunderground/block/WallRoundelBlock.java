@@ -30,9 +30,15 @@ public class WallRoundelBlock extends RoundelBaseBlock {
 	public static final IntegerProperty COLOR = IntegerProperty.create("color", 0, 2);
 
 	private final Supplier<BlockEntityType<WallRoundelBlockEntity>> blockEntityType;
+	private final LUShape outline;
 
 	public WallRoundelBlock(BlockBehaviour.Properties properties, Supplier<BlockEntityType<WallRoundelBlockEntity>> blockEntityType) {
+		this(properties, blockEntityType, LUShape.WALL_ROUNDEL);
+	}
+
+	public WallRoundelBlock(BlockBehaviour.Properties properties, Supplier<BlockEntityType<WallRoundelBlockEntity>> blockEntityType, LUShape outline) {
 		super(properties);
+		this.outline = outline;
 		this.blockEntityType = blockEntityType;
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(COLOR, 0));
 	}
@@ -66,7 +72,7 @@ public class WallRoundelBlock extends RoundelBaseBlock {
 
 	@Override
 	protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-		return IBlock.getVoxelShapeByDirection(0, 0, 0, 16, 16, 1, state.getValue(FACING));
+		return outline.facing(state.getValue(FACING));
 	}
 
 	@Override

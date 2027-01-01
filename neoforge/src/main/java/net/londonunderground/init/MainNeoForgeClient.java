@@ -28,7 +28,6 @@ public class MainNeoForgeClient {
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.ROUNDEL_POLE_LIZ.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.ROUNDEL_POLE_OVERGROUND.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.TUNNEL_BLOCK_2_DUEL.get(), RenderType.cutout());
-			ItemBlockRenderTypes.setRenderLayer(LUBlocks.TUNNEL_BLOCK_2_SIGNAL.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.TUNNEL_A2_SIGNAL.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.BRITISH_RAIL_UNDERGROUND.get(), RenderType.cutout());
 			ItemBlockRenderTypes.setRenderLayer(LUBlocks.BLOCK_ROUNDEL_1.get(), RenderType.cutout());

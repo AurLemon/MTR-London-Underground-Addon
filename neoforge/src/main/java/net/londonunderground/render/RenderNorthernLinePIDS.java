@@ -5,6 +5,8 @@ import java.awt.Color;
 import net.londonunderground.init.MainNeoForge;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import org.mtr.block.BlockPIDSBase;
 import org.mtr.config.Config;
 import org.mtr.font.FontRenderHelper;
@@ -16,6 +18,13 @@ public class RenderNorthernLinePIDS extends RenderPIDS<BlockPIDSBase.BlockEntity
 
 	public RenderNorthernLinePIDS() {
 		super(1.5F, 7.5F, 6F, 6.5F, 29, true, 1F);
+	}
+
+	@Override
+	public AABB getRenderBoundingBox(BlockPIDSBase.BlockEntityBase entity) {
+		// MTR renders the entire display from the half that stores the data.
+		final var facing = entity.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
+		return new AABB(entity.getBlockPos()).expandTowards(facing.getStepX(), 0, facing.getStepZ());
 	}
 
 	@Override

@@ -33,7 +33,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -54,10 +54,10 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> PIDS_NORTHERN =
 			register("pids_northern", () -> new NorthernPIDSBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.PIDS_NORTHERN.get()));
 	public static final DeferredBlock<Block> PIDS_POLE =
-			register("pids_pole", () -> new BlockPIDSPole(baseProperties().noOcclusion()));
+			register("pids_pole", () -> new BlockPIDSPole(baseProperties()));
 	public static final DeferredBlock<Block> TUNNEL_A2_SIGNAL =
-			register("tunnel_a2_signal", () -> new TunnelA2SignalBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.TUNNEL_A2_SIGNAL.get()));
-	// Legacy Fabric crossed these IDs. Only the duel variant rotates on placement.
+			register("tunnel_a2_signal", () -> new TunnelA2SignalBlock(baseProperties(), () -> LUBlockEntities.TUNNEL_A2_SIGNAL.get()));
+	// Upstream crossed these IDs. New placements here are plain, old NeoForge signals retain their NBT.
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_2_SIGNAL =
 			register("tunnel_block_2_signal", () -> new TunnelSignalBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.TUNNEL_BLOCK_2_SIGNAL.get(), false));
 	public static final DeferredBlock<Block> NAME_PROJECTOR =
@@ -89,7 +89,7 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> METROPOLITAN_SIGN =
 			register("metropolitan_sign", () -> new MetropolitanSignBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.METROPOLITAN_SIGN.get()));
 	public static final DeferredBlock<Block> ELIZABETH_SIGN =
-			register("elizabeth_sign", () -> new ElizabethSignBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.ELIZABETH_SIGN.get()));
+			register("elizabeth_sign", () -> new ElizabethSignBlock(baseProperties(), () -> LUBlockEntities.ELIZABETH_SIGN.get()));
 	public static final DeferredBlock<Block> BRITISH_RAIL_UNDERGROUND =
 			register("british_rail_underground", () -> new WallRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BRITISH_RAIL_UNDERGROUND.get()));
 	public static final DeferredBlock<Block> BLOCK_ROUNDEL_1 =
@@ -134,11 +134,11 @@ public final class LUBlocks {
 			register("block_roundel_station_top", () -> new StationRoundelBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.BLOCK_ROUNDEL_STATION_TOP.get()));
 
 	public static final DeferredBlock<Block> PLATFORM_TFL_1 =
-			register("platform_tfl_1", () -> new LUPlatformBlock(baseProperties().noOcclusion()));
+			register("platform_tfl_1", () -> new LUPlatformBlock(baseProperties()));
 	public static final DeferredBlock<Block> PLATFORM_TFL_ISLAND =
-			register("platform_tfl_island", () -> new LUPlatformBlock(baseProperties().noOcclusion()));
+			register("platform_tfl_island", () -> new LUPlatformBlock(baseProperties()));
 	public static final DeferredBlock<Block> PLATFORM_TFL_GAP =
-			register("platform_tfl_gap", () -> new LUPlatformBlock(baseProperties().noOcclusion()));
+			register("platform_tfl_gap", () -> new LUPlatformBlock(baseProperties()));
 	public static final DeferredBlock<Block> PLATFORM_BLOCK =
 			register("platform_block", () -> new Block(baseProperties()));
 	public static final DeferredBlock<Block> PLATFORM_VARIANT =
@@ -154,9 +154,9 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> SOUND_SEE_IT_SAY_IT_SORTED =
 			register("sounds/see_it_say_it_sorted", () -> new AmbientSoundBlock(baseProperties(), LUSounds.SEE_IT_SAY_IT, 3, 6000));
 	public static final DeferredBlock<Block> STATION_LIGHT =
-			register("station_light", () -> new StationLightBlock(baseProperties().noOcclusion().lightLevel(state -> 15)));
+			register("station_light", () -> new StationLightBlock(baseProperties().lightLevel(state -> 15)));
 	public static final DeferredBlock<Block> EXIT_SIGN =
-			register("exit_sign", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.EXIT_SIGN, false));
+			register("exit_sign", () -> new LUFacingBlock.Waterlogged(baseProperties().lightLevel(state -> 15), LUShape.EXIT_SIGN, false));
 	public static final DeferredBlock<Block> TUNNEL_ENTRANCE_1 =
 			register("tunnel_entrance_1", () -> new Block(baseProperties()));
 	public static final DeferredBlock<Block> TUNNEL_A0 =
@@ -170,17 +170,17 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> TUNNEL_A1_DUEL =
 			register("tunnel_a1_duel", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A1_DUEL, false));
 	public static final DeferredBlock<Block> TUNNEL_A2 =
-			register("tunnel_a2", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A2, false));
+			register("tunnel_a2", () -> new LUFacingBlock(baseProperties(), LUShape.TUNNEL_A2, false));
 	public static final DeferredBlock<Block> TUNNEL_A2_NOWIRES =
-			register("tunnel_a2_nowires", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A2_NO_WIRES, false));
+			register("tunnel_a2_nowires", () -> new LUFacingBlock(baseProperties(), LUShape.TUNNEL_A2_NO_WIRES, false));
 	public static final DeferredBlock<Block> TUNNEL_A2_LIGHT =
-			register("tunnel_a2_light", () -> new LUFacingBlock(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.TUNNEL_A2_LIGHT, false));
+			register("tunnel_a2_light", () -> new LUFacingBlock(baseProperties().lightLevel(state -> 15), LUShape.TUNNEL_A2_LIGHT, false));
 	public static final DeferredBlock<Block> TUNNEL_A2_LIGHT_WHITE =
-			register("tunnel_a2_light_white", () -> new LUFacingBlock(baseProperties().noOcclusion().lightLevel(state -> 15), LUShape.TUNNEL_A2_LIGHT, false));
+			register("tunnel_a2_light_white", () -> new LUFacingBlock(baseProperties().lightLevel(state -> 15), LUShape.TUNNEL_A2_LIGHT, false));
 	public static final DeferredBlock<Block> TUNNEL_A2_NOWIRES_MORDEN =
-			register("tunnel_a2_nowires_morden", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A2_NO_WIRES, false));
+			register("tunnel_a2_nowires_morden", () -> new LUFacingBlock(baseProperties(), LUShape.TUNNEL_A2_NO_WIRES, false));
 	public static final DeferredBlock<Block> TUNNEL_A2_DUEL =
-			register("tunnel_a2_duel", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A2_DUEL, false));
+			register("tunnel_a2_duel", () -> new LUFacingBlock(baseProperties(), LUShape.TUNNEL_A2_DUEL, false));
 	public static final DeferredBlock<Block> TUNNEL_A3 =
 			register("tunnel_a3", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A3, true));
 	public static final DeferredBlock<Block> TUNNEL_A3_NOWIRES =
@@ -194,51 +194,51 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> TUNNEL_A4 =
 			register("tunnel_a4", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A4, true));
 	public static final DeferredBlock<Block> TUNNEL_A5 =
-			register("tunnel_a5", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.TUNNEL_A5, false));
+			register("tunnel_a5", () -> new LUFacingBlock(baseProperties(), LUShape.TUNNEL_A5, false));
 	public static final DeferredBlock<Block> STATION_A1 =
-			register("station_a1", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A1, false));
+			register("station_a1", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A1, false));
 	public static final DeferredBlock<Block> STATION_A2 =
-			register("station_a2", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A2, false));
+			register("station_a2", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A2, false));
 	public static final DeferredBlock<Block> STATION_A3_GREEN =
-			register("station_a3_green", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A3_STOP_MARKER, false));
+			register("station_a3_green", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A3_STOP_MARKER, false));
 	public static final DeferredBlock<Block> STATION_A3 =
-			register("station_a3", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A3, false));
+			register("station_a3", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A3, false));
 	public static final DeferredBlock<Block> STATION_A4 =
-			register("station_a4", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A4, false));
+			register("station_a4", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A4, false));
 	public static final DeferredBlock<Block> STATION_A5 =
-			register("station_a5", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A5, false));
+			register("station_a5", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A5, false));
 	public static final DeferredBlock<Block> STATION_A6 =
-			register("station_a6", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A6, false));
+			register("station_a6", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A6, false));
 	public static final DeferredBlock<Block> STATION_A7 =
-			register("station_a7", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A7, false));
+			register("station_a7", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A7, false));
 	public static final DeferredBlock<Block> STATION_A8 =
-			register("station_a8", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A8, false));
+			register("station_a8", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A8, false));
 	public static final DeferredBlock<Block> STATION_A9 =
-			register("station_a9", () -> new LUFacingBlock(baseProperties().noOcclusion().lightLevel(state -> 2), LUShape.STATION_A9, false));
+			register("station_a9", () -> new LUFacingBlock(baseProperties().lightLevel(state -> 2), LUShape.STATION_A9, false));
 	public static final DeferredBlock<Block> STATION_A9_PIDPOLE =
-			register("station_a9_pidpole", () -> new LUFacingBlock(baseProperties().noOcclusion().lightLevel(state -> 2), LUShape.BLOCK_PIDS_POLE_STATION, false));
+			register("station_a9_pidpole", () -> new LUFacingBlock(baseProperties().lightLevel(state -> 2), LUShape.BLOCK_PIDS_POLE_STATION, false));
 	public static final DeferredBlock<Block> STATION_A1B =
-			register("station_a1b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A1, false));
+			register("station_a1b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A1, false));
 	public static final DeferredBlock<Block> STATION_A2B =
-			register("station_a2b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A2, false));
+			register("station_a2b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A2, false));
 	public static final DeferredBlock<Block> STATION_A3B_GREEN =
-			register("station_a3b_green", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A3_STOP_MARKER, false));
+			register("station_a3b_green", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A3_STOP_MARKER, false));
 	public static final DeferredBlock<Block> STATION_A3B =
-			register("station_a3b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A3, false));
+			register("station_a3b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A3, false));
 	public static final DeferredBlock<Block> STATION_A4B =
-			register("station_a4b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A4, false));
+			register("station_a4b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A4, false));
 	public static final DeferredBlock<Block> STATION_A5B =
-			register("station_a5b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A5, false));
+			register("station_a5b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A5, false));
 	public static final DeferredBlock<Block> STATION_A6B =
-			register("station_a6b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A6, false));
+			register("station_a6b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A6, false));
 	public static final DeferredBlock<Block> STATION_A7B =
-			register("station_a7b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A7, false));
+			register("station_a7b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A7, false));
 	public static final DeferredBlock<Block> STATION_A8B =
-			register("station_a8b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A8, false));
+			register("station_a8b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A8, false));
 	public static final DeferredBlock<Block> STATION_A9B =
-			register("station_a9b", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.STATION_A9, false));
+			register("station_a9b", () -> new LUFacingBlock(baseProperties(), LUShape.STATION_A9, false));
 	public static final DeferredBlock<Block> STATION_A9B_PIDPOLE =
-			register("station_a9b_pidpole", () -> new LUFacingBlock(baseProperties().noOcclusion().lightLevel(state -> 2), LUShape.BLOCK_PIDS_POLE_STATION, false));
+			register("station_a9b_pidpole", () -> new LUFacingBlock(baseProperties().lightLevel(state -> 2), LUShape.BLOCK_PIDS_POLE_STATION, false));
 	public static final DeferredBlock<Block> TUBE_0 =
 			register("tube_0", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
 	public static final DeferredBlock<Block> TUBE_0_SLAB =
@@ -274,11 +274,11 @@ public final class LUBlocks {
 	public static final DeferredBlock<Block> LU_CROSSBAR =
 			register("lu_crossbar", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion(), LUShape.BLOCK_LU_CROSSBAR, false));
 	public static final DeferredBlock<Block> MORDEN_STEPS_LEFT =
-			register("morden_steps_left", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion(), LUShape.MORDEN_STEPS, true));
+			register("morden_steps_left", () -> new LUFacingBlock.Waterlogged(baseProperties(), LUShape.MORDEN_STEPS, true));
 	public static final DeferredBlock<Block> MORDEN_STEPS_MIDDLE =
-			register("morden_steps_middle", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion(), LUShape.MORDEN_STEPS, true));
+			register("morden_steps_middle", () -> new LUFacingBlock.Waterlogged(baseProperties(), LUShape.MORDEN_STEPS, true));
 	public static final DeferredBlock<Block> MORDEN_STEPS_RIGHT =
-			register("morden_steps_right", () -> new LUFacingBlock.Waterlogged(baseProperties().noOcclusion(), LUShape.MORDEN_STEPS, true));
+			register("morden_steps_right", () -> new LUFacingBlock.Waterlogged(baseProperties(), LUShape.MORDEN_STEPS, true));
 	public static final DeferredBlock<Block> TRACK_1 =
 			register("track_1", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
 	public static final DeferredBlock<Block> TRACK_2 =
@@ -319,7 +319,7 @@ public final class LUBlocks {
 			register("tunnel_block_1_duel", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_2 =
 			register("tunnel_block_2", () -> new LUFacingBlock(baseProperties().noOcclusion(), LUShape.FULL, false));
-	// Upstream attached the signal entity to the duel ID. Keep both saved variants valid.
+	// The duel ID is the original functioning signal, rotated clockwise on placement.
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_2_DUEL =
 			register("tunnel_block_2_duel", () -> new TunnelSignalBlock(baseProperties().noOcclusion(), () -> LUBlockEntities.TUNNEL_BLOCK_2_SIGNAL.get(), true));
 	public static final DeferredBlock<Block> TUNNEL_BLOCK_3 =
@@ -467,6 +467,7 @@ public final class LUBlocks {
 	}
 
 	private static BlockBehaviour.Properties baseProperties() {
-		return BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL);
+		// MTR 4.0 createDefaultBlockSettings(true) also forced solid material independently of collision.
+		return BlockBehaviour.Properties.of().pushReaction(PushReaction.BLOCK).forceSolidOn().strength(3.0F);
 	}
 }

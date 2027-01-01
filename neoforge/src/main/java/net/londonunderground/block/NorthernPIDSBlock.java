@@ -4,8 +4,10 @@ import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -25,6 +27,27 @@ public class NorthernPIDSBlock extends BlockPIDSHorizontalBase {
 	public NorthernPIDSBlock(BlockBehaviour.Properties properties, Supplier<BlockEntityType<NorthernPIDSBlockEntity>> blockEntityType) {
 		super(properties, MAX_ARRIVALS);
 		this.blockEntityType = blockEntityType;
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		// MTR places the second half opposite the player direction, bypassing BlockItem there.
+		final BlockPos partner = context.getClickedPos().relative(context.getHorizontalDirection().getOpposite());
+		final Level level = context.getLevel();
+		final Player player = context.getPlayer();
+		if (!level.getWorldBorder().isWithinBounds(partner) || !level.hasChunkAt(partner)) return null;
+		if (player != null && (!level.mayInteract(player, partner)
+				|| !player.mayUseItemAt(partner, context.getClickedFace(), context.getItemInHand()))) return null;
+		return super.getStateForPlacement(context);
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+		if (direction == state.getValue(BlockStateProperties.HORIZONTAL_FACING) && neighborState.is(this)
+				&& neighborState.getValue(BlockStateProperties.HORIZONTAL_FACING) != direction.getOpposite()) {
+			return net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+		}
+		return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
 	}
 
 	@Override

@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
 import org.mtr.MTRClient;
 import org.mtr.core.data.Station;
 import org.mtr.data.IGui;
@@ -33,6 +34,7 @@ public class RenderRoundel<T extends BlockEntity> extends BlockEntityRendererExt
 	private final int textColor;
 	private final boolean doubleSided;
 	private final ResourceLocation fontId;
+	private final double renderPadding;
 
 	public RenderRoundel(float maxWidth, float maxScale, float xOffset, float yOffset, float zOffset, float xTilt, int textColor, boolean doubleSided, String fontName) {
 		this.maxWidth = maxWidth;
@@ -44,6 +46,14 @@ public class RenderRoundel<T extends BlockEntity> extends BlockEntityRendererExt
 		this.textColor = textColor;
 		this.doubleSided = doubleSided;
 		this.fontId = ResourceLocation.fromNamespaceAndPath(MainNeoForge.MOD_ID, fontName);
+		// Bound both sides and all orientations, including projections outside the host block.
+		double radius = Math.hypot(maxWidth / 2 + Math.abs(xOffset), Math.hypot(yOffset, zOffset)) + maxScale * 9;
+		this.renderPadding = Math.max(0, radius - 0.5);
+	}
+
+	@Override
+	public AABB getRenderBoundingBox(T entity) {
+		return new AABB(entity.getBlockPos()).inflate(renderPadding);
 	}
 
 	@Override

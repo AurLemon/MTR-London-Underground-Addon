@@ -3,11 +3,8 @@ package net.londonunderground.block;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -19,7 +16,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -28,6 +24,7 @@ import org.mtr.block.IBlock;
 public abstract class AbstractRoundelSignBlock extends RoundelBaseBlock {
 
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+	// Read existing NeoForge colour values, but the nine original standalone signs only used facing.
 	public static final IntegerProperty COLOR = IntegerProperty.create("color", 0, 2);
 
 	private final Supplier<BlockEntityType<RoundelSignBlockEntity>> blockEntityType;
@@ -56,12 +53,6 @@ public abstract class AbstractRoundelSignBlock extends RoundelBaseBlock {
 	@Override
 	protected BlockState mirror(BlockState state, Mirror mirror) {
 		return state.rotate(mirror.getRotation(state.getValue(FACING)));
-	}
-
-	@Override
-	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-		if (!player.mayBuild() || !level.mayInteract(player, pos)) return InteractionResult.FAIL;
-		return IBlock.checkHoldingBrush(level, player, () -> level.setBlock(pos, state.cycle(COLOR), Block.UPDATE_ALL));
 	}
 
 	@Override

@@ -1,6 +1,10 @@
 package net.londonunderground.render;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.londonunderground.block.TunnelSignalBlock;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +28,14 @@ public class RenderTunnelSignalLight<T extends BlockSignalBase.BlockEntityBase> 
 	}
 
 	@Override
-	protected void render(StoredMatrixTransformations storedMatrixTransformations, T entity, ClientLevel level, float tickDelta, int occupiedAspect, int packedLight, boolean isBackSide) {
+	public void render(T entity, PoseStack poseStack, MultiBufferSource bufferSource, ClientLevel level, LocalPlayer player,
+			float tickDelta, int packedLight, int packedOverlay) {
+		if (entity instanceof TunnelSignalBlock.TunnelSignalBlockEntity tunnel && !tunnel.isSignal()) return;
+		super.render(entity, poseStack, bufferSource, level, player, tickDelta, packedLight, packedOverlay);
+	}
+
+	@Override
+	protected void render(StoredMatrixTransformations storedMatrixTransformations, T entity, ClientLevel level, float tickDelta, int packedLight, int occupiedAspect, boolean isBackSide) {
 		final float y = (occupiedAspect > 0) == redOnTop ? 0.25F : 0.4375F;
 		MainRenderer.scheduleRender(WHITE, false, QueuedRenderLayer.LIGHT, (poseStack, vertexConsumer, offset) -> {
 			storedMatrixTransformations.transform(poseStack, offset);
